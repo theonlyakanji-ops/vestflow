@@ -5,13 +5,13 @@
   "description": "Off-chain event indexer for VestFlow Soroban contract events",
   "main": "dist/poller.js",
   "scripts": {
-    "dev": "ts-node src/poller.ts",
-    "dev:server": "ts-node src/server.ts",
-    "dev:all": "concurrently \"npm run dev\" \"npm run dev:server\"",
+    "dev": "node init && ts-node src/poller.ts",
+    "dev:server": "node init && ts-node src/server.ts",
+    "dev:all": "node init && concurrently \"npm run dev\" \"npm run dev:server\"",
     "test:pagination": "ts-node test/pagination_test.ts",
-    "build": "tsc",
-    "start": "node dist/poller.js",
-    "start:server": "node dist/server.js"
+    "build": "node init && tsc",
+    "start": "node init && node dist/poller.js",
+    "start:server": "node init && node dist/server.js"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^15.1.0",
